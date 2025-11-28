@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Display QR Data</title>
+<style>
+  body { font-family: Arial; padding: 20px; text-align: center; }
+  img { max-width: 200px; border-radius: 10px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1 id="greeting">Hello!</h1>
+<img id="photo" src="" alt="Uploaded image">
+
+<script>
+function getQueryParam(name) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name);
+}
+
+const dataParam = getQueryParam('data');
+if (dataParam) {
+  try {
+    const decoded = atob(dataParam); // decode base64
+    const data = JSON.parse(decoded);
+
+    document.getElementById('greeting').textContent =
+      `Hello, ${data.firstName} ${data.lastName}!`;
+
+    document.getElementById('photo').src = data.image;
+
+  } catch (err) {
+    console.error("Invalid data", err);
+  }
+} else {
+  document.getElementById('greeting').textContent = "No data found in QR code.";
+}
+</script>
+
+</body>
+</html>
